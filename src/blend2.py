@@ -15,6 +15,14 @@ def src_file(src, n):
     return None
 
 
+def all_candidates(n):
+    """Every taskNNN.onnx anywhere under bundles/ (any subdir)."""
+    return glob.glob(os.path.join(ROOT, "bundles", "**", f"task{n:03d}.onnx"), recursive=True)
+
+
+POISON = {66, 219, 255, 285, 319, 324, 366}  # locally pass, fail Kaggle grader
+
+
 def score_job(args):
     """Worker: return (task, cost, path) if passes current rules and cost<seed, else None."""
     import golf
@@ -39,12 +47,11 @@ def main():
     # build dedup'd, params-pruned job list
     jobs, seen = [], set()
     import golf
-    for src in SRCS:
-        if "m6208" in src:
+    for n in range(1, 401):
+        if n in POISON:
             continue
-        for n in range(1, 401):
-            f = src_file(src, n)
-            if not f:
+        for f in all_candidates(n):
+            if "m6208" in f:
                 continue
             h = hashlib.md5(open(f, "rb").read()).hexdigest()
             if (n, h) in seen:
