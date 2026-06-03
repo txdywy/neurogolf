@@ -11,3 +11,5 @@ __pycache__/
 *.pyc
 *.log
 .DS_Store
+improved/
+improve_wins.json
