@@ -1,0 +1,13 @@
+.venv/
+.venv310/
+data/
+bundles/
+refs/
+sub_all/
+nets/
+blend/
+submissions/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
