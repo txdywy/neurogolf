@@ -5,7 +5,7 @@ build the smallest ONNX networks that exactly implement 400 ARC-style grid trans
 Score per task = `max(1, 25 - ln(memory + params))`.
 
 ## Status
-- Best public score: **6208.06** (~rank 150 / 1574), confirmed.
+- Best public score: **6254.61** (~rank 113 / 1574), confirmed. Path: m6208(6208)->n6252(6252)->safe 3-bundle blend(6254.61).
 - Local scoring harness has exact parity with the official grader.
 
 ## Layout (`src/`)
@@ -29,3 +29,6 @@ python3 -m venv .venv && .venv/bin/pip install kaggle onnx onnxruntime numpy ipy
 python3.10 -m venv .venv310 && .venv310/bin/pip install torch onnx onnxruntime numpy ipython matplotlib onnx_tool  # trainer
 ```
 Data (`data/`) and bundles are git-ignored; download via the Kaggle CLI.
+
+- `improve_holdout.py` — held-out-validated tiny-conv improver (trustworthy generalization test).
+- Safe-blend principle: only blend nets from bundles verified local==Kaggle (all nets Kaggle-correct); cheapest-per-task is then guaranteed correct.
