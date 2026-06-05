@@ -13,5 +13,7 @@ __pycache__/
 .DS_Store
 improved/
 improve_wins.json
+improved2/
+improve2_wins.json
 improved_ho/
 outputs/
